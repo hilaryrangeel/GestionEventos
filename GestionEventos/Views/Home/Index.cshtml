@@ -1,0 +1,168 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Inicio";
+    var autenticado = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="hero">
+    <div>
+        <h1>Vive la universidad.<span class="accent">Comparte tu talento.</span></h1>
+        <p class="lead">Descubre los eventos del campus, registra tu interés y comparte el proyecto en el que estás trabajando con toda la comunidad.</p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="Eventos" asp-action="Index" class="btn btn-primary">Ver eventos &nbsp;→</a>
+            <a asp-controller="Proyectos" asp-action="Index" class="btn btn-outline-primary">Ver proyectos</a>
+        </div>
+    </div>
+    <div class="hero__visual">
+        <div class="hero__badge">
+            <span class="hero__badge-icon" aria-hidden="true">★</span>
+            <div><small>Una tradición de</small><strong>Excelencia</strong><small>Desde 1942</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-strip">
+    <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <div><strong>Eventos del campus</strong><span>Académicos, tecnológicos, culturales y científicos.</span></div>
+    </div>
+    <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <div><strong>Proyectos de la comunidad</strong><span>Publica y consulta trabajos de otros estudiantes.</span></div>
+    </div>
+    <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <div><strong>Registro de interés</strong><span>Marca los eventos que quieres no perderte.</span></div>
+    </div>
+    <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><strong>Cuenta segura</strong><span>Contraseñas cifradas y sesión protegida.</span></div>
+    </div>
+</section>
+
+@if (autenticado)
+{
+    <section>
+        <div class="section-title"><div><p class="eyebrow">Acceso rápido</p><h2>Menú principal</h2></div></div>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <a class="menu-tile" asp-controller="Eventos" asp-action="Index">
+                    <strong>Ver eventos</strong><span>Eventos universitarios</span>
+                </a>
+            </div>
+            @if (User.IsInRole("Alumno"))
+            {
+                <div class="col-6 col-md-3">
+                    <a class="menu-tile" asp-controller="Proyectos" asp-action="Crear">
+                        <strong>Publicar proyectos</strong><span>Comparte tu trabajo</span>
+                    </a>
+                </div>
+            }
+            <div class="col-6 col-md-3">
+                <a class="menu-tile" asp-controller="Proyectos" asp-action="Index">
+                    <strong>Proyectos publicados</strong><span>Consulta el catálogo</span>
+                </a>
+            </div>
+            @if (User.IsInRole("Alumno"))
+            {
+                <div class="col-6 col-md-3">
+                    <a class="menu-tile" asp-controller="Eventos" asp-action="MisRegistros">
+                        <strong>Mis registros</strong><span>Eventos en los que te interesaste</span>
+                    </a>
+                </div>
+            }
+            @if (User.IsInRole("Administrador"))
+            {
+                <div class="col-6 col-md-3">
+                    <a class="menu-tile" asp-controller="Eventos" asp-action="Crear">
+                        <strong>Publicar evento</strong><span>Agrega un evento nuevo</span>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a class="menu-tile" asp-controller="Eventos" asp-action="Reporte">
+                        <strong>Reportes</strong><span>Registros por evento</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="about">
+    <div>
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Participar es <span class="accent-inline">muy sencillo</span></h2>
+        <p class="text-muted">Tres pasos para formar parte de la vida universitaria y mostrar lo que haces.</p>
+        @if (!autenticado)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Crear mi cuenta</a>
+        }
+    </div>
+    <ol class="steps">
+        <li><span>1</span><div><strong>Crea tu cuenta</strong><p>Regístrate con tu correo y tu carrera o departamento.</p></div></li>
+        <li><span>2</span><div><strong>Explora y registra tu interés</strong><p>Consulta los eventos y marca los que te interesan.</p></div></li>
+        <li><span>3</span><div><strong>Comparte tus proyectos</strong><p>Publica tu trabajo para que la comunidad lo conozca.</p></div></li>
+    </ol>
+</section>
+
+<section class="panel-cream">
+    <div class="section-title">
+        <div><p class="eyebrow">Agenda</p><h2>Próximos eventos</h2></div>
+        <a asp-controller="Eventos" asp-action="Index">Ver todos →</a>
+    </div>
+    @if (Model.Eventos.Count == 0)
+    {
+        <p class="text-muted mb-0">Todavía no hay eventos próximos publicados.</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var evento in Model.Eventos)
+            {
+                <div class="col-lg-4 col-md-6"><partial name="_EventoCard" model="evento" /></div>
+            }
+        </div>
+    }
+</section>
+
+<section class="stats-band">
+    <div class="stat"><strong>@Model.Resumen.EventosProximos</strong><span>Eventos próximos</span></div>
+    <div class="stat"><strong>@Model.Resumen.TotalProyectos</strong><span>Proyectos publicados</span></div>
+    <div class="stat"><strong>@Model.Resumen.TotalAlumnos</strong><span>Alumnos en la comunidad</span></div>
+    <div class="stat"><strong>@Model.Resumen.TotalRegistros</strong><span>Intereses registrados</span></div>
+</section>
+
+<section>
+    <div class="section-title">
+        <div><p class="eyebrow">Catálogo académico</p><h2>Proyectos recientes</h2></div>
+        <a asp-controller="Proyectos" asp-action="Index">Ver todos →</a>
+    </div>
+    @if (Model.Proyectos.Count == 0)
+    {
+        <p class="text-muted">Aún no hay proyectos publicados. ¡Sé el primero en compartir el tuyo!</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var proyecto in Model.Proyectos)
+            {
+                <div class="col-lg-4 col-md-6"><partial name="_ProyectoCard" model="proyecto" /></div>
+            }
+        </div>
+    }
+</section>
+
+@if (!autenticado)
+{
+    <section class="cta-band">
+        <div>
+            <p class="eyebrow">Únete</p>
+            <h2>Empieza hoy <span class="accent-inline">tu recorrido</span></h2>
+            <p class="text-muted mb-0">Crea tu cuenta gratis y forma parte de la comunidad.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-gold">Crear cuenta →</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">Iniciar sesión</a>
+        </div>
+    </section>
+}

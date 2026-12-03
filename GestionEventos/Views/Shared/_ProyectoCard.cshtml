@@ -1,0 +1,11 @@
+@model Proyecto
+
+<article class="project-card h-100">
+    <p class="event-card__cat">@Model.CarreraDepartamento</p>
+    <h2><a asp-controller="Proyectos" asp-action="Detalle" asp-route-id="@Model.ProyectoID">@Model.Nombre</a></h2>
+    <p class="event-card__desc">@Model.Descripcion</p>
+    <p class="project-card__meta">
+        Presentado por <strong>@Model.NombreEstudiante</strong><br />
+        Publicado el @Model.FechaPublicacion.FechaCorta()
+    </p>
+</article>

@@ -1,0 +1,52 @@
+@model EventoFormViewModel
+
+<form asp-action="@(ViewData["Accion"] as string)" asp-route-id="@(Model.EventoID == 0 ? (int?)null : Model.EventoID)" method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+    <input type="hidden" asp-for="EventoID" />
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label asp-for="FechaHora" class="form-label"></label>
+            <input asp-for="FechaHora" type="datetime-local" class="form-control" />
+            <span asp-validation-for="FechaHora" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Categoria" class="form-label"></label>
+            <select asp-for="Categoria" class="form-select">
+                <option value="">Selecciona una categoría</option>
+                @foreach (var categoria in CategoriasEvento.Todas)
+                {
+                    <option value="@categoria" selected="@(categoria == Model.Categoria)">@categoria</option>
+                }
+            </select>
+            <span asp-validation-for="Categoria" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label asp-for="Lugar" class="form-label"></label>
+            <input asp-for="Lugar" class="form-control" />
+            <span asp-validation-for="Lugar" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Organizador" class="form-label"></label>
+            <input asp-for="Organizador" class="form-control" />
+            <span asp-validation-for="Organizador" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">@(ViewData["Boton"] as string)</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>

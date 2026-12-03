@@ -1,0 +1,18 @@
+@model ProyectoFormViewModel
+@{
+    ViewData["Title"] = "Editar proyecto";
+    ViewData["Accion"] = "Editar";
+    ViewData["Boton"] = "Guardar cambios";
+}
+
+<section class="page-head">
+    <p class="eyebrow">Tu proyecto</p>
+    <h1>Editar proyecto.</h1>
+    <p class="lead">Actualiza la información que ve la comunidad.</p>
+</section>
+
+<partial name="_ProyectoForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

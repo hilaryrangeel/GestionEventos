@@ -1,0 +1,84 @@
+@model Evento
+@{
+    ViewData["Title"] = Model.Nombre;
+    var esAlumno = User.IsInRole("Alumno");
+    var esAdministrador = User.IsInRole("Administrador");
+}
+
+<a asp-action="Index" class="back-link">← Volver a eventos</a>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-8">
+        <p class="eyebrow">@Model.Categoria</p>
+        <h1>@Model.Nombre</h1>
+        @if (Model.Finalizado)
+        {
+            <span class="badge badge-soft mb-2">Finalizado</span>
+        }
+        <p class="detalle-desc">@Model.Descripcion</p>
+
+        @if (esAdministrador)
+        {
+            <div class="d-flex gap-2 flex-wrap mb-3">
+                <a asp-action="Editar" asp-route-id="@Model.EventoID" class="btn btn-outline-primary btn-sm">Editar evento</a>
+                <form asp-action="Eliminar" asp-route-id="@Model.EventoID" method="post"
+                      data-confirm="¿Retirar este evento? Los registros de los alumnos se conservarán como historial.">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar evento</button>
+                </form>
+            </div>
+        }
+
+        <div class="participacion">
+            <p class="eyebrow">Participación</p>
+            @if (Model.Finalizado)
+            {
+                <p class="mb-0 text-muted">Este evento ya finalizó. @Model.CantidadRegistrados persona(s) registraron su interés.</p>
+            }
+            else if (esAlumno)
+            {
+                if (Model.UsuarioRegistrado)
+                {
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <span class="badge badge-ok">Ya registraste tu interés</span>
+                        <form asp-action="Cancelar" asp-route-id="@Model.EventoID" method="post"
+                              data-confirm="¿Cancelar tu registro en este evento?">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Cancelar registro</button>
+                        </form>
+                        <a asp-action="MisRegistros">Ver mis registros →</a>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="RegistrarInteres" asp-route-id="@Model.EventoID" method="post" class="d-flex align-items-center gap-3 flex-wrap">
+                        <button type="submit" class="btn btn-primary">Me interesa / Registrarme</button>
+                        <span class="text-muted small">@Model.CantidadRegistrados persona(s) ya registraron su interés.</span>
+                    </form>
+                }
+            }
+            else if (esAdministrador)
+            {
+                <p class="mb-0 text-muted">@Model.CantidadRegistrados persona(s) registraron su interés. <a asp-action="Reporte">Ver reporte</a></p>
+            }
+            else
+            {
+                <p class="mb-0">
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Detalle", "Eventos", new { id = Model.EventoID })">Inicia sesión</a>
+                    para registrar tu interés en este evento.
+                </p>
+            }
+        </div>
+    </div>
+
+    <aside class="col-lg-4">
+        <div class="info-panel">
+            <h2>Información</h2>
+            <dl class="mb-0">
+                <dt>Fecha</dt><dd>@Model.FechaHora.FechaLarga()</dd>
+                <dt>Hora</dt><dd>@Model.FechaHora.Hora()</dd>
+                <dt>Lugar</dt><dd>@Model.Lugar</dd>
+                <dt>Organiza</dt><dd>@Model.Organizador</dd>
+                <dt>Interesados</dt><dd>@Model.CantidadRegistrados</dd>
+            </dl>
+        </div>
+    </aside>
+</div>

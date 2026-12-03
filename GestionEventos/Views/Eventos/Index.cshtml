@@ -1,0 +1,52 @@
+@model EventosIndexViewModel
+@{
+    ViewData["Title"] = "Eventos";
+}
+
+<section class="page-head d-flex justify-content-between align-items-end flex-wrap gap-2">
+    <div>
+        <p class="eyebrow">Agenda universitaria</p>
+        <h1>Eventos universitarios.</h1>
+        <p class="lead">Eventos académicos, tecnológicos, culturales y científicos de la Universidad de Sonora.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-action="Calendario" class="btn btn-outline-primary">Ver calendario</a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-action="Crear" class="btn btn-primary">Publicar evento</a>
+        }
+    </div>
+</section>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="search" name="buscar" value="@Model.Buscar" class="form-control" placeholder="Buscar por nombre, lugar o descripción" aria-label="Buscar eventos" />
+    </div>
+    <div class="col-md-4">
+        <select name="categoria" class="form-select" aria-label="Categoría">
+            <option value="">Todas las categorías</option>
+            @foreach (var categoria in CategoriasEvento.Todas)
+            {
+                <option value="@categoria" selected="@(categoria == Model.Categoria)">@categoria</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (Model.Eventos.Count == 0)
+{
+    <p class="text-muted">No encontramos eventos con esos criterios.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var evento in Model.Eventos)
+        {
+            <div class="col-lg-4 col-md-6"><partial name="_EventoCard" model="evento" /></div>
+        }
+    </div>
+}

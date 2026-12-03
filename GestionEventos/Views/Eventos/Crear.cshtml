@@ -1,0 +1,18 @@
+@model EventoFormViewModel
+@{
+    ViewData["Title"] = "Publicar evento";
+    ViewData["Accion"] = "Crear";
+    ViewData["Boton"] = "Publicar evento";
+}
+
+<section class="page-head">
+    <p class="eyebrow">Administración</p>
+    <h1>Publicar evento.</h1>
+    <p class="lead">Completa los datos para que la comunidad pueda consultarlo y registrar su interés.</p>
+</section>
+
+<partial name="_EventoForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

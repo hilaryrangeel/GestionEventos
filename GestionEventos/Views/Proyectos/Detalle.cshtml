@@ -1,0 +1,32 @@
+@model Proyecto
+@{
+    ViewData["Title"] = Model.Nombre;
+    var esDueno = User.IsInRole("Alumno") && User.ObtenerAlumnoId() == Model.UsuarioID;
+    var esAdministrador = User.IsInRole("Administrador");
+}
+
+<a asp-action="Index" class="back-link">← Volver a proyectos</a>
+
+<article class="mt-3" style="max-width: 760px;">
+    <p class="eyebrow">Proyecto académico · @Model.CarreraDepartamento</p>
+    <h1>@Model.Nombre</h1>
+    <p class="text-muted">
+        Presentado por <strong>@Model.NombreEstudiante</strong> · Publicado el @Model.FechaPublicacion.FechaCorta()
+    </p>
+
+    @if (esDueno || esAdministrador)
+    {
+        <div class="d-flex gap-2 flex-wrap mb-3">
+            @if (esDueno)
+            {
+                <a asp-action="Editar" asp-route-id="@Model.ProyectoID" class="btn btn-outline-primary btn-sm">Editar proyecto</a>
+            }
+            <form asp-action="Eliminar" asp-route-id="@Model.ProyectoID" method="post" data-confirm="¿Retirar este proyecto del catálogo?">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar proyecto</button>
+            </form>
+        </div>
+    }
+
+    <h2 class="h4 mt-4">Acerca del proyecto</h2>
+    <p class="detalle-desc">@Model.Descripcion</p>
+</article>

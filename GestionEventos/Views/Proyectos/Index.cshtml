@@ -1,0 +1,40 @@
+@model ProyectosIndexViewModel
+@{
+    ViewData["Title"] = "Proyectos";
+}
+
+<section class="page-head d-flex justify-content-between align-items-end flex-wrap gap-2">
+    <div>
+        <p class="eyebrow">Catálogo académico</p>
+        <h1>Proyectos publicados.</h1>
+        <p class="lead">Lo que está construyendo la comunidad universitaria.</p>
+    </div>
+    @if (User.IsInRole("Alumno"))
+    {
+        <a asp-action="Crear" class="btn btn-primary">Publicar proyecto</a>
+    }
+</section>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input type="search" name="buscar" value="@Model.Buscar" class="form-control" placeholder="Buscar por nombre, carrera o estudiante" aria-label="Buscar proyectos" />
+    </div>
+    <div class="col-md-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (Model.Proyectos.Count == 0)
+{
+    <p class="text-muted">No encontramos proyectos con esos criterios.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var proyecto in Model.Proyectos)
+        {
+            <div class="col-lg-4 col-md-6"><partial name="_ProyectoCard" model="proyecto" /></div>
+        }
+    </div>
+}

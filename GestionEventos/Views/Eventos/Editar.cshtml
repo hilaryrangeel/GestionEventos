@@ -1,0 +1,18 @@
+@model EventoFormViewModel
+@{
+    ViewData["Title"] = "Editar evento";
+    ViewData["Accion"] = "Editar";
+    ViewData["Boton"] = "Guardar cambios";
+}
+
+<section class="page-head">
+    <p class="eyebrow">Administración</p>
+    <h1>Editar evento.</h1>
+    <p class="lead">Actualiza la información; los alumnos registrados verán los cambios.</p>
+</section>
+
+<partial name="_EventoForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

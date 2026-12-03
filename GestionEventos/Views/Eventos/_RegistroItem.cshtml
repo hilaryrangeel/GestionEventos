@@ -1,0 +1,49 @@
+@model RegistroEvento
+@{
+    var vigente = Model.Estado == RegistroEvento.Registrado;
+    var finalizado = Model.FechaHoraEvento < DateTime.Now;
+}
+
+<li class="registro-item">
+    <div>
+        <p class="meta">Interés registrado el @Model.FechaRegistro.FechaCorta()</p>
+        <h3>
+            @if (Model.EventoActivo)
+            {
+                <a asp-action="Detalle" asp-route-id="@Model.EventoID">@Model.NombreEvento</a>
+            }
+            else
+            {
+                <span>@Model.NombreEvento</span>
+            }
+        </h3>
+        <p>@Model.FechaHoraEvento.FechaLarga() · @Model.FechaHoraEvento.Hora() · @Model.Lugar</p>
+        <p>Organiza: @Model.Organizador · @Model.Categoria</p>
+        <div class="d-flex gap-1 flex-wrap mt-1">
+            @if (!Model.EventoActivo)
+            {
+                <span class="badge badge-off">Evento retirado</span>
+            }
+            else if (finalizado)
+            {
+                <span class="badge badge-soft">Finalizado</span>
+            }
+            @if (vigente)
+            {
+                <span class="badge badge-ok">Registro activo</span>
+            }
+            else
+            {
+                <span class="badge badge-soft">Cancelado</span>
+            }
+        </div>
+    </div>
+
+    @if (vigente && Model.EventoActivo && !finalizado)
+    {
+        <form asp-action="Cancelar" asp-route-id="@Model.EventoID" method="post" data-confirm="¿Cancelar tu registro en este evento?">
+            <input type="hidden" name="volverA" value="mis" />
+            <button type="submit" class="btn btn-outline-danger btn-sm">Cancelar registro</button>
+        </form>
+    }
+</li>

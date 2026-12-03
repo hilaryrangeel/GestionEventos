@@ -1,0 +1,29 @@
+@model Evento
+
+<article class="event-card h-100">
+    <div class="event-card__date" aria-hidden="true">
+        <strong>@Model.FechaHora.Dia()</strong>
+        <span>@Model.FechaHora.MesCorto()</span>
+    </div>
+    <div class="event-card__body">
+        <p class="event-card__cat">
+            @Model.Categoria
+            @if (Model.Finalizado)
+            {
+                <span class="badge badge-soft">Finalizado</span>
+            }
+            @if (Model.UsuarioRegistrado)
+            {
+                <span class="badge badge-ok">Interés registrado</span>
+            }
+        </p>
+        <h2><a asp-controller="Eventos" asp-action="Detalle" asp-route-id="@Model.EventoID">@Model.Nombre</a></h2>
+        <p class="event-card__time">@Model.FechaHora.FechaLarga() · @Model.FechaHora.Hora()</p>
+        <p class="event-card__desc">@Model.Descripcion</p>
+        <dl class="event-card__meta">
+            <div><dt>Lugar</dt><dd>@Model.Lugar</dd></div>
+            <div><dt>Organiza</dt><dd>@Model.Organizador</dd></div>
+        </dl>
+        <p class="event-card__counts">@Model.CantidadRegistrados interesado(s)</p>
+    </div>
+</article>

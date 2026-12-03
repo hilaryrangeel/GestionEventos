@@ -1,0 +1,60 @@
+@model OrganizadoresViewModel
+@{
+    ViewData["Title"] = "Organizadores";
+}
+
+<section class="page-head">
+    <p class="eyebrow">Administración de la comunidad</p>
+    <h1>Maestros y organizadores.</h1>
+    <p class="lead">Estas cuentas pueden publicar, editar y retirar eventos.</p>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="table-responsive">
+            <table class="table table-cu align-middle">
+                <thead><tr><th>Nombre</th><th>Correo</th></tr></thead>
+                <tbody>
+                    @foreach (var cuenta in Model.Cuentas)
+                    {
+                        <tr><td><strong>@cuenta.Nombre</strong></td><td>@cuenta.CorreoElectronico</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="info-panel">
+            <h2>Nueva cuenta</h2>
+            <form asp-action="Organizadores" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                <div class="mb-3">
+                    <label asp-for="Nuevo.Nombre" class="form-label"></label>
+                    <input asp-for="Nuevo.Nombre" class="form-control" />
+                    <span asp-validation-for="Nuevo.Nombre" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Nuevo.CorreoElectronico" class="form-label"></label>
+                    <input asp-for="Nuevo.CorreoElectronico" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Nuevo.CorreoElectronico" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Nuevo.Password" class="form-label"></label>
+                    <input asp-for="Nuevo.Password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Nuevo.Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Nuevo.ConfirmarPassword" class="form-label"></label>
+                    <input asp-for="Nuevo.ConfirmarPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Nuevo.ConfirmarPassword" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

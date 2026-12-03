@@ -1,0 +1,18 @@
+@model ProyectoFormViewModel
+@{
+    ViewData["Title"] = "Publicar proyecto";
+    ViewData["Accion"] = "Crear";
+    ViewData["Boton"] = "Publicar proyecto";
+}
+
+<section class="page-head">
+    <p class="eyebrow">Comparte tu trabajo</p>
+    <h1>Publicar proyecto.</h1>
+    <p class="lead">Cuéntale a la comunidad en qué estás trabajando.</p>
+</section>
+
+<partial name="_ProyectoForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

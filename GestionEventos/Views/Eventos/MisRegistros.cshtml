@@ -1,0 +1,44 @@
+@model IReadOnlyList<RegistroEvento>
+@{
+    ViewData["Title"] = "Mis registros";
+    var activos = Model.Where(r => r.Estado == RegistroEvento.Registrado).ToList();
+    var historial = Model.Where(r => r.Estado != RegistroEvento.Registrado).ToList();
+}
+
+<section class="page-head">
+    <p class="eyebrow">Seguimiento</p>
+    <h1>Mis registros.</h1>
+    <p class="lead">Los eventos en los que registraste tu interés en participar.</p>
+</section>
+
+<div class="section-title">
+    <h2>Registros activos</h2>
+    <span class="count-pill">@activos.Count</span>
+</div>
+@if (activos.Count == 0)
+{
+    <p class="text-muted mb-4">Aún no tienes registros activos. <a asp-action="Index">Explora los eventos</a> y registra tu interés.</p>
+}
+else
+{
+    <ul class="registro-list">
+        @foreach (var registro in activos)
+        {
+            <partial name="_RegistroItem" model="registro" />
+        }
+    </ul>
+}
+
+@if (historial.Count > 0)
+{
+    <div class="section-title">
+        <h2>Historial</h2>
+        <span class="count-pill">@historial.Count</span>
+    </div>
+    <ul class="registro-list">
+        @foreach (var registro in historial)
+        {
+            <partial name="_RegistroItem" model="registro" />
+        }
+    </ul>
+}

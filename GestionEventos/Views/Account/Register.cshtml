@@ -1,0 +1,51 @@
+@model RegistroViewModel
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div class="auth-wrap">
+    <p class="eyebrow">Únete a la comunidad</p>
+    <h1>Crea tu cuenta</h1>
+    <p class="text-muted">Regístrate con tu correo universitario o personal para comenzar.</p>
+
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="NombreCompleto" class="form-label"></label>
+            <input asp-for="NombreCompleto" class="form-control" autocomplete="name" placeholder="Nombre y apellidos" />
+            <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CorreoElectronico" class="form-label"></label>
+            <input asp-for="CorreoElectronico" class="form-control" autocomplete="email" placeholder="correo@ejemplo.com" />
+            <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CarreraDepartamento" class="form-label"></label>
+            <input asp-for="CarreraDepartamento" class="form-control" placeholder="Ej. Ingeniería en Sistemas (opcional)" />
+            <span asp-validation-for="CarreraDepartamento" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ConfirmarPassword" class="form-label"></label>
+            <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+    </form>
+
+    <p class="mt-4 mb-0 text-center">
+        ¿Ya tienes cuenta?
+        <a asp-action="Login">Inicia sesión</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

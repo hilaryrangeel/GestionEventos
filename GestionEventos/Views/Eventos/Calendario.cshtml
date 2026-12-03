@@ -1,0 +1,65 @@
+@model CalendarioViewModel
+@{
+    ViewData["Title"] = "Calendario";
+    var dias = new[] { "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom" };
+    var hoy = DateTime.Today;
+}
+
+<section class="page-head d-flex justify-content-between align-items-end flex-wrap gap-2">
+    <div>
+        <p class="eyebrow">Agenda universitaria</p>
+        <h1>Calendario de eventos.</h1>
+        <p class="lead">Consulta qué ocurre cada día. Los eventos en los que registraste interés aparecen resaltados.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-primary">Ver lista</a>
+</section>
+
+<div class="cal-toolbar">
+    <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-primary btn-sm" asp-action="Calendario" asp-route-anio="@Model.Anterior.Year" asp-route-mes="@Model.Anterior.Month" aria-label="Mes anterior">‹</a>
+        <a class="btn btn-outline-primary btn-sm" asp-action="Calendario" asp-route-anio="@Model.Siguiente.Year" asp-route-mes="@Model.Siguiente.Month" aria-label="Mes siguiente">›</a>
+        <a class="btn btn-outline-primary btn-sm" asp-action="Calendario" asp-route-anio="@hoy.Year" asp-route-mes="@hoy.Month">Hoy</a>
+    </div>
+    <h2>@Model.Primero.MesAnio()</h2>
+    <span class="count-pill">@Model.EventosDelMes evento(s)</span>
+</div>
+
+<div class="cal" role="grid" aria-label="Calendario de @Model.Primero.MesAnio()">
+    <div class="cal__head" aria-hidden="true">
+        @foreach (var dia in dias)
+        {
+            <div>@dia</div>
+        }
+    </div>
+    @foreach (var semana in Model.Semanas)
+    {
+        <div class="cal__week">
+            @foreach (var dia in semana)
+            {
+                <div class="cal__day@(dia.EsMesActual ? "" : " is-out")@(dia.EsHoy ? " is-today" : "")@(dia.Eventos.Count == 0 ? " is-empty" : "")" role="gridcell">
+                    <span class="cal__num">@dia.Fecha.Day</span>
+                    <span class="cal__label">@dia.Fecha.FechaLarga()</span>
+                    @foreach (var evento in dia.Eventos)
+                    {
+                        <a class="cal__event@(evento.UsuarioRegistrado ? " is-mine" : "")@(evento.Finalizado ? " is-past" : "")"
+                           asp-controller="Eventos" asp-action="Detalle" asp-route-id="@evento.EventoID"
+                           title="@evento.Nombre · @evento.Lugar">
+                            <b>@evento.FechaHora.ToString("HH:mm")</b> @evento.Nombre
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="cal-legend">
+    <span><i class="cal__dot"></i> Evento</span>
+    <span><i class="cal__dot is-mine"></i> Tu interés registrado</span>
+    <span><i class="cal__dot is-past"></i> Finalizado</span>
+</div>
+
+@if (Model.EventosDelMes == 0)
+{
+    <p class="text-muted mt-3">No hay eventos publicados en este mes.</p>
+}

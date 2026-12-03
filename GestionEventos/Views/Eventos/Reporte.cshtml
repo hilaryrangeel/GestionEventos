@@ -1,0 +1,51 @@
+@model IReadOnlyList<ReporteEventoItem>
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<section class="page-head">
+    <p class="eyebrow">Toma de decisiones</p>
+    <h1>Reportes de participación.</h1>
+    <p class="lead">Registros de interés activos y cancelados por cada evento.</p>
+</section>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Aún no hay eventos publicados.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-cu align-middle">
+            <thead>
+                <tr>
+                    <th>Evento</th>
+                    <th>Fecha</th>
+                    <th class="text-end">Registrados</th>
+                    <th class="text-end">Cancelados</th>
+                    <th class="text-end">Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var fila in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@fila.Nombre</strong><br />
+                            <small class="text-muted">@fila.Lugar</small>
+                        </td>
+                        <td>
+                            @fila.FechaHora.FechaCorta() @fila.FechaHora.Hora()<br />
+                            @if (fila.Finalizado) { <small class="text-muted">Finalizado</small> }
+                        </td>
+                        <td class="text-end">@fila.Registrados</td>
+                        <td class="text-end">@fila.Cancelados</td>
+                        <td class="text-end">@fila.Total</td>
+                        <td class="text-end"><a asp-action="Detalle" asp-route-id="@fila.EventoID" class="btn btn-outline-primary btn-sm">Ver detalle</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
