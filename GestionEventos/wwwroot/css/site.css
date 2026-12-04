@@ -262,3 +262,20 @@ a { text-underline-offset: 3px; }
     .cal__label { display: block; font-weight: 800; font-size: .8rem; color: var(--cu-navy); }
     .cal__event { white-space: normal; font-size: .85rem; padding: .5rem .65rem; }
 }
+
+/* Notificaciones */
+.nav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1.25rem; padding: 0 .35rem;
+    margin-left: .25rem; border-radius: 999px; background: var(--cu-gold); color: #1d1500; font-size: .68rem; font-weight: 800; letter-spacing: 0; }
+.notif-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .8rem; }
+.notif-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.3rem; background: #fff;
+    border: 1px solid var(--cu-line); border-radius: var(--cu-radius); box-shadow: var(--cu-shadow); }
+.notif-item.is-unread { border-left: 5px solid var(--cu-gold); background: #fffdf7; }
+.notif-item .meta { font-size: .66rem; font-weight: 800; color: var(--cu-gold-dark); margin: 0 0 .25rem; text-transform: uppercase; letter-spacing: .1em; }
+.notif-msg { margin: 0 0 .5rem; font-weight: 600; color: var(--cu-navy); }
+
+/* v1.1 - ayuda en formularios y estado vacío */
+.req { color: #b3261e; font-weight: 800; }
+.form-hint { font-size: .8rem; color: var(--cu-muted); margin-bottom: 1rem; }
+.form-text { font-size: .78rem; color: var(--cu-muted); }
+.empty-state { text-align: center; padding: 2.5rem 1.5rem; background: var(--cu-cream); border: 1px dashed #e3d6b8; border-radius: var(--cu-radius); }
+.empty-state__title { font-family: var(--cu-serif); font-weight: 700; font-size: 1.25rem; color: var(--cu-navy); margin-bottom: .4rem; }
