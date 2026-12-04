@@ -39,7 +39,20 @@
 
 @if (Model.Eventos.Count == 0)
 {
-    <p class="text-muted">No encontramos eventos con esos criterios.</p>
+    var hayFiltros = !string.IsNullOrWhiteSpace(Model.Buscar) || !string.IsNullOrWhiteSpace(Model.Categoria);
+    <div class="empty-state">
+        @if (hayFiltros)
+        {
+            <p class="empty-state__title">No encontramos eventos con esos criterios.</p>
+            <p class="text-muted">Prueba con otra palabra o categoría, o quita los filtros para ver todo el catálogo.</p>
+            <a asp-action="Index" class="btn btn-primary btn-sm">Quitar filtros</a>
+        }
+        else
+        {
+            <p class="empty-state__title">Todavía no hay eventos publicados.</p>
+            <p class="text-muted mb-0">Vuelve pronto: los nuevos eventos aparecerán aquí.</p>
+        }
+    </div>
 }
 else
 {

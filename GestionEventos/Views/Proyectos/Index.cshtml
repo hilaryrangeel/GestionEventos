@@ -27,7 +27,19 @@
 
 @if (Model.Proyectos.Count == 0)
 {
-    <p class="text-muted">No encontramos proyectos con esos criterios.</p>
+    <div class="empty-state">
+        @if (!string.IsNullOrWhiteSpace(Model.Buscar))
+        {
+            <p class="empty-state__title">No encontramos proyectos con esos criterios.</p>
+            <p class="text-muted">Prueba con otra palabra o quita la búsqueda para ver todo el catálogo.</p>
+            <a asp-action="Index" class="btn btn-primary btn-sm">Quitar búsqueda</a>
+        }
+        else
+        {
+            <p class="empty-state__title">Aún no hay proyectos publicados.</p>
+            <p class="text-muted mb-0">¡Sé el primero en compartir el tuyo!</p>
+        }
+    </div>
 }
 else
 {
