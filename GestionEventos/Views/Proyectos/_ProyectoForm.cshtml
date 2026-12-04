@@ -3,15 +3,17 @@
 <form asp-action="@(ViewData["Accion"] as string)" asp-route-id="@(Model.ProyectoID == 0 ? (int?)null : Model.ProyectoID)" method="post" class="form-card">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
     <input type="hidden" asp-for="ProyectoID" />
+    <p class="form-hint">Los campos marcados con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
 
     <div class="mb-3">
-        <label asp-for="Nombre" class="form-label"></label>
+        <label asp-for="Nombre" class="form-label">Nombre del proyecto <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
         <input asp-for="Nombre" class="form-control" />
         <span asp-validation-for="Nombre" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label asp-for="Descripcion" class="form-label"></label>
+        <label asp-for="Descripcion" class="form-label">Descripción <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
         <textarea asp-for="Descripcion" class="form-control" rows="6"></textarea>
+        <div class="form-text">Cuenta de qué trata, qué problema resuelve y qué tecnologías usaste (máximo 2000 caracteres).</div>
         <span asp-validation-for="Descripcion" class="text-danger"></span>
     </div>
     <div class="row g-3 mb-4">
@@ -20,7 +22,7 @@
             <input class="form-control" value="@Model.NombreEstudiante" disabled />
         </div>
         <div class="col-md-6">
-            <label asp-for="CarreraDepartamento" class="form-label"></label>
+            <label asp-for="CarreraDepartamento" class="form-label">Carrera o departamento <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
             <input asp-for="CarreraDepartamento" class="form-control" />
             <span asp-validation-for="CarreraDepartamento" class="text-danger"></span>
         </div>

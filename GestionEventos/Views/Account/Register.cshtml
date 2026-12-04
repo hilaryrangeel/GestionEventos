@@ -10,29 +10,32 @@
 
     <form asp-action="Register" method="post">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <p class="form-hint">Los campos marcados con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
 
         <div class="mb-3">
-            <label asp-for="NombreCompleto" class="form-label"></label>
+            <label asp-for="NombreCompleto" class="form-label">Nombre completo <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
             <input asp-for="NombreCompleto" class="form-control" autocomplete="name" placeholder="Nombre y apellidos" />
             <span asp-validation-for="NombreCompleto" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="CorreoElectronico" class="form-label"></label>
+            <label asp-for="CorreoElectronico" class="form-label">Correo electrónico <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
             <input asp-for="CorreoElectronico" class="form-control" autocomplete="email" placeholder="correo@ejemplo.com" />
             <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
         </div>
         <div class="mb-3">
             <label asp-for="CarreraDepartamento" class="form-label"></label>
             <input asp-for="CarreraDepartamento" class="form-control" placeholder="Ej. Ingeniería en Sistemas (opcional)" />
+            <div class="form-text">Opcional. Se sugerirá cuando publiques tus proyectos.</div>
             <span asp-validation-for="CarreraDepartamento" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="Password" class="form-label"></label>
+            <label asp-for="Password" class="form-label">Contraseña <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
             <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <div class="form-text">Mínimo 8 caracteres.</div>
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="ConfirmarPassword" class="form-label"></label>
+            <label asp-for="ConfirmarPassword" class="form-label">Confirmar contraseña <span class="req" title="Obligatorio" aria-hidden="true">*</span></label>
             <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
             <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
         </div>
